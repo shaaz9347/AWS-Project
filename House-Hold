@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ShhazHome Services Booking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+    }
+    header {
+      background-color: #0077b6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .category-btn {
+      background: #0096c7;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .category-btn:hover,
+    .category-btn.active {
+      background: #023e8a;
+    }
+    .details {
+      display: none;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .details.active {
+      display: block;
+    }
+    .service-title {
+      font-size: 22px;
+      color: #023e8a;
+      margin-bottom: 10px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .details ul li {
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+    .availability {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .availability.available {
+      color: green;
+    }
+    .availability.not-available {
+      color: red;
+    }
+    .booking-form,
+    .reviews {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top: 30px;
+    }
+    .booking-form input,
+    .booking-form select,
+    .booking-form button,
+    #feedback-form input,
+    #feedback-form select,
+    #feedback-form textarea,
+    #feedback-form button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    .booking-form button,
+    #feedback-form button {
+      background-color: #0096c7;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    .booking-form button:hover,
+    #feedback-form button:hover {
+      background-color: #023e8a;
+    }
+    .review {
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    @media (max-width: 600px) {
+      .category-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏠 Home Services</h1>
+  <p>Book trusted professionals for your household needs</p>
+</header>
+
+<div class="container">
+
+  <!-- Categories -->
+  <div class="categories">
+    <button class="category-btn" onclick="showDetails('plumber')">🔧 Plumber</button>
+    <button class="category-btn" onclick="showDetails('electrician')">💡 Electrician</button>
+    <button class="category-btn" onclick="showDetails('cctv')">📷 CCTV Technician</button>
+    <button class="category-btn" onclick="showDetails('carpenter')">🪚 Carpenter</button>
+    <button class="category-btn" onclick="showDetails('helper')">🧹 Helper</button>
+  </div>
+
+  <!-- Service Details -->
+
+  <div id="plumber" class="details">
+    <div class="service-title">🔧 Plumber Services</div>
+    <ul>
+      <li>Tap/Faucet repair and replacement</li>
+      <li>Bathroom/kitchen leakage fix</li>
+      <li>Water tank cleaning and pipeline check</li>
+    </ul>
+    <h4>Available Plumbers:</h4>
+    <ul>
+      <li><strong>Ravi Sharma</strong> - 📞 9876543210</li>
+      <li><strong>Manoj Kumar</strong> - 📞 9123456780</li>
+    </ul>
+    <div class="availability available">Availability: Available Today</div>
+  </div>
+
+  <div id="electrician" class="details">
+    <div class="service-title">💡 Electrician Services</div>
+    <ul>
+      <li>Fan/Light fitting and repair</li>
+      <li>Switchboard replacement</li>
+      <li>House wiring and short circuit fix</li>
+    </ul>
+    <h4>Available Electricians:</h4>
+    <ul>
+      <li><strong>Rahul Verma</strong> - 📞 9988776655</li>
+      <li><strong>Sachin Mehta</strong> - 📞 9090901234</li>
+    </ul>
+    <div class="availability available">Availability: Available Today</div>
+  </div>
+
+  <div id="cctv" class="details">
+    <div class="service-title">📷 CCTV Technician Services</div>
+    <ul>
+      <li>New CCTV camera installation</li>
+      <li>Camera angle adjustment and repair</li>
+      <li>Mobile monitoring setup</li>
+    </ul>
+    <h4>Available CCTV Technicians:</h4>
+    <ul>
+      <li><strong>Amit Raj</strong> - 📞 8899776655</li>
+      <li><strong>Deepak Singh</strong> - 📞 9876501234</li>
+    </ul>
+    <div class="availability not-available">Availability: Not Available Today</div>
+  </div>
+
+  <div id="carpenter" class="details">
+    <div class="service-title">🪚 Carpenter Services</div>
+    <ul>
+      <li>Door/Window repair and fitting</li>
+      <li>Furniture polishing and fixing</li>
+      <li>Custom shelf or wardrobe work</li>
+    </ul>
+    <h4>Available Carpenters:</h4>
+    <ul>
+      <li><strong>Naresh Gupta</strong> - 📞 9811122233</li>
+      <li><strong>Suresh Yadav</strong> - 📞 9797979797</li>
+    </ul>
+    <div class="availability available">Availability: Available Today</div>
+  </div>
+
+  <div id="helper" class="details">
+    <div class="service-title">🧹 Helper Services</div>
+    <ul>
+      <li>Home cleaning assistance</li>
+      <li>Furniture shifting help</li>
+      <li>Kitchen cleaning support</li>
+    </ul>
+    <h4>Available Helpers:</h4>
+    <ul>
+      <li><strong>Sunita Devi</strong> - 📞 7000123456</li>
+      <li><strong>Kiran Kumari</strong> - 📞 7894561230</li>
+    </ul>
+    <div class="availability not-available">Availability: Not Available Today</div>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="booking-form">
+    <h2>Book a Service</h2>
+    <form id="service-booking-form">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required pattern="[0-9]{10}" title="Enter 10 digit phone number" />
+      <select id="service-type" required>
+        <option value="">Choose Service</option>
+        <option value="plumber">Plumber</option>
+        <option value="electrician">Electrician</option>
+        <option value="cctv">CCTV Technician</option>
+        <option value="carpenter">Carpenter</option>
+        <option value="helper">Helper</option>
+      </select>
+      <input type="date" id="date" required />
+      <select id="time-slot" required>
+        <option value="">Choose Time Slot</option>
+        <option value="9am-12pm">9:00 AM - 12:00 PM</option>
+        <option value="12pm-3pm">12:00 PM - 3:00 PM</option>
+        <option value="3pm-6pm">3:00 PM - 6:00 PM</option>
+      </select>
+      <button type="submit">Book Now</button>
+    </form>
+  </div>
+
+  <!-- Feedback Section -->
+  <div class="reviews">
+    <h3>Customer Feedback</h3>
+
+    <div class="review">
+      <strong>Ravi:</strong> ⭐⭐⭐⭐ - Very good plumber, fast and reliable.
+    </div>
+    <div class="review">
+      <strong>Aman:</strong> ⭐⭐⭐⭐ - Fixed wiring quickly.
+    </div>
+
+    <h4>Leave Your Feedback:</h4>
+    <form id="feedback-form">
+      <input type="text" id="feedback-name" placeholder="Your Name" required />
+      <select id="feedback-rating" required>
+        <option value="">Rating</option>
+        <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+        <option value="4">⭐⭐⭐⭐ - Good</option>
+        <option value="3">⭐⭐⭐ - Average</option>
+        <option value="2">⭐⭐ - Poor</option>
+        <option value="1">⭐ - Very Poor</option>
+      </select>
+      <textarea id="feedback-comments" placeholder="Write your comments..." required></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function showDetails(id) {
+    const sections = document.querySelectorAll('.details');
+    const buttons = document.querySelectorAll('.category-btn');
+
+    sections.forEach((sec) => sec.classList.remove('active'));
+    buttons.forEach((btn) => btn.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+
+    const button = Array.from(buttons).find((btn) =>
+      btn.textContent.toLowerCase().includes(id)
+    );
+    if (button) button.classList.add('active');
+  }
+
+  document
+    .getElementById('service-booking-form')
+    .addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const service = document.getElementById('service-type').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time-slot').value;
+
+      if (!name || !phone || !service || !date || !time) {
+        alert('Please fill all fields!');
+        return;
+      }
+
+      alert(
+        `Thank you, ${name}!\nYour ${service} service has been booked for ${date} during ${time}.\nWe will contact you at ${phone}.`
+      );
+
+      this.reset();
+    });
+
+  document
+    .getElementById('feedback-form')
+    .addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('feedback-name').value.trim();
+      const rating = document.getElementById('feedback-rating').value;
+      const comments = document.getElementById('feedback-comments').value.trim();
+
+      if (!name || !rating || !comments) {
+        alert('Please complete all feedback fields.');
+        return;
+      }
+
+      alert(`Thank you, ${name}, for your feedback!`);
+
+      this.reset();
+    });
+</script>
+
+</body>
+</html>
